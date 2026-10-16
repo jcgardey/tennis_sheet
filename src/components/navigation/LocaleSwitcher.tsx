@@ -1,32 +1,65 @@
 'use client';
 
+import { Globe } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
+import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { locales, type Locale } from '../../../i18n/types';
 
 export const getLocaleSwitchUrl = (
   currentLocation: Pick<Location, 'pathname' | 'search' | 'hash'>,
-  nextLocale: 'es' | 'en',
+  nextLocale: Locale,
 ) => {
-  const currentPath = currentLocation.pathname.replace(/^\/(es|en)(?=\/|$)/, '');
+  const currentPath = currentLocation.pathname.replace(
+    /^\/(es|en)(?=\/|$)/,
+    '',
+  );
   return `/${nextLocale}${currentPath}${currentLocation.search}${currentLocation.hash}`;
 };
 
 export const LocaleSwitcher: React.FC = () => {
   const locale = useLocale();
   const t = useTranslations('Navigation');
-  const nextLocale = locale === 'es' ? 'en' : 'es';
-  const nextLocaleLabel = nextLocale === 'en' ? t('english') : t('spanish');
+  const labels: Record<Locale, string> = {
+    en: t('english'),
+    es: t('spanish'),
+  };
 
   return (
-    <a
-      href={`/${nextLocale}`}
-      aria-label={`${t('switchLanguage')}: ${nextLocaleLabel}`}
-      className="ml-auto text-sm underline underline-offset-4"
-      onClick={(event) => {
-        event.preventDefault();
-        window.location.assign(getLocaleSwitchUrl(window.location, nextLocale));
-      }}
-    >
-      {nextLocaleLabel}
-    </a>
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={
+          <Button variant="ghost" aria-label={t('switchLanguage')}>
+            ES | EN
+            <Globe className="size-5" />
+          </Button>
+        }
+      />
+
+      <DropdownMenuContent align="end">
+        <DropdownMenuRadioGroup
+          value={locale}
+          onValueChange={(value) => {
+            if (value !== locale) {
+              window.location.assign(
+                getLocaleSwitchUrl(window.location, value as Locale),
+              );
+            }
+          }}
+        >
+          {locales.map((code) => (
+            <DropdownMenuRadioItem key={code} value={code}>
+              {labels[code]}
+            </DropdownMenuRadioItem>
+          ))}
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 };
