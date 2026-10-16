@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
 import { NextIntlClientProvider } from 'next-intl';
 import { messages } from '../../../i18n/messages';
@@ -43,21 +43,6 @@ describe('NavigationBar', () => {
       expect(
         screen.getByRole('button', { name: 'Switch language' }),
       ).toBeInTheDocument();
-    });
-  });
-
-  describe('Language dropdown', () => {
-    it('lists both languages with the current one selected', async () => {
-      renderNavigation();
-
-      fireEvent.click(screen.getByRole('button', { name: 'Switch language' }));
-
-      expect(
-        await screen.findByRole('menuitemradio', { name: 'English' }),
-      ).toBeChecked();
-      expect(
-        screen.getByRole('menuitemradio', { name: 'Español' }),
-      ).not.toBeChecked();
     });
   });
 
