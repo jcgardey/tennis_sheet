@@ -27,17 +27,17 @@ npx tsc --noEmit       # type check (there is no script for it)
 
 - `app/` sits at the **repo root** (not `src/app`). Everything else lives under `src/`, and the alias `@/*` → `src/*`.
   - `app/[locale]/`: pages (`page.tsx` home, `sheet/page.tsx` booking sheet) and the root layout (providers, navbar).
+  - `app/[locale]/sheet/_components/`: booking sheet (court grid, time slots, reservation form/modal, court and player comboboxes).
+  - `app/[locale]/sheet/_schemas/`: zod schemas for the reservation form. `app/[locale]/sheet/_consts/booking.ts`: grid constants (08:00–22:00, 30-minute slots).
   - `app/api/[...path]/route.ts`: catch-all proxy to the Spring API.
 - `proxy.ts` (root) is Next 16's replacement for `middleware.ts`. It runs the next-intl middleware, and its matcher skips `/api`, `_next` and static files.
 - `i18n/`: routing, request config, navigation helpers and `messages/{es,en}/{Namespace}.json`.
 - `src/components/`
   - `ui/`: shadcn-generated components. Add new ones with `npx shadcn@latest add <name>` and avoid hand-editing them.
-  - `design-system/`: project wrappers (`Text` for typography, `TSAlert`, `TSCombobox`). Prefer these over raw markup.
-  - `booking/`: booking sheet (court grid, time slots, reservation form/modal, pickers).
+  - `design-system/`: the app's basic UI components (`Text` for typography, `TSAlert`, `TSCombobox`, `DatePicker`, `TimePicker`). Prefer these over raw markup.
   - `navigation/`, `providers/` (`AppProviders`: QueryClient + Toaster).
 - `src/services/`: axios calls plus request/response types. `src/services/server/` holds server-side equivalents.
 - `src/hooks/`: TanStack Query hooks (`usePersons`, `useCreateReservation`, `useUpdateReservation`).
-- `src/schemas/`: zod schemas for forms. `src/consts/booking.ts`: grid constants (08:00–22:00, 30-minute slots).
 
 ## Data Fetching
 
@@ -48,16 +48,11 @@ npx tsc --noEmit       # type check (there is no script for it)
 - Query keys in use: `['courts']`, `['persons', profile, name]`, `['reservations', courtId, 'yyyy-MM-dd']`. Mutation hooks invalidate `['reservations', courtId]` and show a sonner toast whose text comes from the `Notifications` namespace.
 - The API interprets `?date=YYYY-MM-DD` as a **UTC** day, while the front formats the date in local time. Keep that in mind when you touch date logic.
 
-## Components
-
-- Write new components using **default exports** (`export default function MyComponent({}:Props) {}`). Put each component in a dedicated folder together with its test file. Use barrell exports.
-- Components are server components by default. Add `'use client'` only where you need hooks, state or browser APIs.
-- Use the `cn()` helper from `@/lib/utils` for conditional classes.
-
 ## i18n (next-intl)
 
 - Locales are `es` (default) and `en`. `localePrefix: 'always'` and locale detection is off, so every page URL is `/{locale}/...`.
 - **Never hardcode user-facing text.** Add every string to **both** `i18n/messages/es/` and `i18n/messages/en/`.
+- Strings used by `design-system/` components go in the `Common` namespace.
 - To add a namespace: create the JSON file in both locales, add it to `i18nNamespaces` in `i18n/types.ts`, and import it in `i18n/messages/index.ts` (tests use the English messages from that file).
 - Server code uses `getTranslations('Ns')`, client code uses `useTranslations('Ns')`.
 - Zod validation messages are translation **keys** in the `Booking` namespace and are translated where errors render.

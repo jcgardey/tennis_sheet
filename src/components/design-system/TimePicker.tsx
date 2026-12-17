@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Input } from '@/components/ui/input';
-import { Field, FieldLabel } from '../ui/field';
+import { Field, FieldLabel } from '@/components/ui/field';
 
 export interface TimePickerProps {
   value: string; // Format: "HH:mm"

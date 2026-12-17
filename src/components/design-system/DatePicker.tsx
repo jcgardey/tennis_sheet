@@ -33,7 +33,7 @@ interface DatePickerProps {
 
 export default function DatePicker({ date, onDateChange }: DatePickerProps) {
   const locale = useLocale();
-  const t = useTranslations('Booking');
+  const t = useTranslations('Common');
   const [open, setOpen] = useState(false);
 
   const [month, setMonth] = useState<Date | undefined>(date ?? undefined);

@@ -1,17 +1,17 @@
 import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import DatePicker from '@/components/booking/DatePicker';
-import { TimePicker } from '@/components/booking/TimePicker';
-import { CourtCombobox } from '@/components/booking/CourtCombobox';
+import DatePicker from '@/components/design-system/DatePicker';
+import { TimePicker } from '@/components/design-system/TimePicker';
+import { CourtCombobox } from './CourtCombobox';
 import { type Court, type CreateReservationData } from '@/services/courts';
 import { setHours, setMilliseconds, setMinutes, setSeconds } from 'date-fns';
-import { Field, FieldError, FieldLabel } from '../ui/field';
+import { Field, FieldError, FieldLabel } from '@/components/ui/field';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { PlayerCombobox } from './PlayerCombobox';
 import { usePersons } from '@/hooks/usePersons';
-import { TSCombobox } from '../design-system/TSCombobox';
+import { TSCombobox } from '@/components/design-system/TSCombobox';
 import type { Person } from '@/services/persons';
 import {
   Select,
@@ -21,12 +21,12 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
-} from '../ui/select';
+} from '@/components/ui/select';
 import {
   ReservationFormSchema,
   type ReservationFormData,
   type ReservationInputData,
-} from '@/schemas/reservationSchemas';
+} from '../_schemas/reservationSchemas';
 import { timeToMinutes } from '@/lib/utils';
 import { useTranslations } from 'next-intl';
 

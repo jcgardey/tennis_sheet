@@ -7,9 +7,9 @@ import {
 } from '@/components/ui/dialog';
 import { ReservationForm } from './ReservationForm';
 import type { CreateReservationData } from '@/services/courts';
-import type { ReservationInputData } from '@/schemas/reservationSchemas';
-import { ScrollArea } from '../ui/scroll-area';
-import { Text } from '../design-system/Text';
+import type { ReservationInputData } from '../_schemas/reservationSchemas';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { Text } from '@/components/design-system/Text';
 import type { DialogProps } from '@radix-ui/react-dialog';
 import { useTranslations } from 'next-intl';
 

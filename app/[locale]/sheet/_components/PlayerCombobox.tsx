@@ -1,10 +1,10 @@
 import { type Person } from '@/services/persons';
-import { Field, FieldLabel } from '../ui/field';
-import { TSCombobox } from '../design-system/TSCombobox';
-import { Button } from '../ui/button';
+import { Field, FieldLabel } from '@/components/ui/field';
+import { TSCombobox } from '@/components/design-system/TSCombobox';
+import { Button } from '@/components/ui/button';
 import { X } from 'lucide-react';
 import { usePersons } from '@/hooks/usePersons';
-import { Text } from '../design-system/Text';
+import { Text } from '@/components/design-system/Text';
 import { useTranslations } from 'next-intl';
 
 interface PlayerComboboxProps {

@@ -1,6 +1,6 @@
 import { Text } from '@/components/design-system/Text';
 import { TSAlert } from '@/components/design-system/TSAlert';
-import BookingSheet from '@/components/booking/BookingSheet';
+import BookingSheet from './_components/BookingSheet';
 import { getAllCourts } from '@/services/server/courts';
 import { getTranslations } from 'next-intl/server';
 
