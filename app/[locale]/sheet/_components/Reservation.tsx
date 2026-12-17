@@ -1,15 +1,15 @@
-import { SLOT_HEIGHT } from '@/consts/booking';
+import { SLOT_HEIGHT } from '../_consts/booking';
 import type { CreateReservationData, Reservation } from '@/services/courts';
 import { User } from 'lucide-react';
-import { Text } from '../design-system/Text';
+import { Text } from '@/components/design-system/Text';
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '../ui/dialog';
-import { ScrollArea } from '../ui/scroll-area';
+} from '@/components/ui/dialog';
+import { ScrollArea } from '@/components/ui/scroll-area';
 import { ReservationForm } from './ReservationForm';
 import { useUpdateReservation } from '@/hooks/useUpdateReservation';
 import { useState } from 'react';

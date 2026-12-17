@@ -37,7 +37,5 @@
   "loadingPlayers": "Cargando jugadores...",
   "selectPlayers": "Selecciona jugadores",
   "noPlayers": "No se encontraron jugadores.",
-  "chooseDate": "Elegir fecha",
-  "datePlaceholder": "1 de junio de 2025",
   "noCourtsFound": "No se encontraron canchas."
 }

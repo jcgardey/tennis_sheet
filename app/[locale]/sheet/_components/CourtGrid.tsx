@@ -1,7 +1,7 @@
 import type { Court } from '@/services/courts';
 import { MapPin } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Text } from '../design-system/Text';
+import { Text } from '@/components/design-system/Text';
 import CourtReservations from './CourtReservations';
 
 interface CourtGridProps {

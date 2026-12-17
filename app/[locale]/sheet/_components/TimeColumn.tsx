@@ -1,6 +1,6 @@
-import { SLOT_HEIGHT, TIME_SLOTS } from '@/consts/booking';
+import { SLOT_HEIGHT, TIME_SLOTS } from '../_consts/booking';
 import { Clock } from 'lucide-react';
-import { Text } from '../design-system/Text';
+import { Text } from '@/components/design-system/Text';
 
 export default function TimeColumn() {
   return (

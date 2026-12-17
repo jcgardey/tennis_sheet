@@ -1,5 +1,5 @@
-import { TIME_SLOTS } from '@/consts/booking';
-import { Skeleton } from '../ui/skeleton';
+import { TIME_SLOTS } from '../_consts/booking';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export const ReservationSkeleton: React.FC = () => {
   return (

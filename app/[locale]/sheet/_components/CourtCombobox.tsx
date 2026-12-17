@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { getAllCourts, type Court } from '@/services/courts';
-import { TSCombobox } from '../design-system/TSCombobox';
+import { TSCombobox } from '@/components/design-system/TSCombobox';
 import { useTranslations } from 'next-intl';
 
 export interface CourtSelectorProps {

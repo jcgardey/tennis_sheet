@@ -1,4 +1,4 @@
-import { SLOT_HEIGHT } from '@/consts/booking';
+import { SLOT_HEIGHT } from '../_consts/booking';
 
 interface TimeSlotProps {
   onClick?: () => void;

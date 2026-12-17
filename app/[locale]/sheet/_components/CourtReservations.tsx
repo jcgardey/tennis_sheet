@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { TSAlert } from '../design-system/TSAlert';
+import { TSAlert } from '@/components/design-system/TSAlert';
 import {
   getReservationsByCourtAndDate,
   type Court,
@@ -10,7 +10,7 @@ import {
   SLOT_DURATION_MINUTES,
   SLOT_HEIGHT,
   TIME_SLOTS,
-} from '@/consts/booking';
+} from '../_consts/booking';
 import { TimeSlot } from './TimeSlot';
 import { ReservationComponent } from './Reservation';
 import { format } from 'date-fns';

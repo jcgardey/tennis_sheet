@@ -1,7 +1,7 @@
 'use client';
 
-import TimeColumn from '@/components/booking/TimeColumn';
-import CourtGrid from '@/components/booking/CourtGrid';
+import TimeColumn from './TimeColumn';
+import CourtGrid from './CourtGrid';
 import type { Court, CreateReservationData } from '@/services/courts';
 import { Card } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -14,12 +14,12 @@ import {
   subDays,
 } from 'date-fns';
 import { useState } from 'react';
-import DatePicker from '@/components/booking/DatePicker';
-import { CreateReservationModal } from '@/components/booking/CreateReservationModal';
+import DatePicker from '@/components/design-system/DatePicker';
+import { CreateReservationModal } from './CreateReservationModal';
 import { useCreateReservation } from '@/hooks/useCreateReservation';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
-import type { ReservationInputData } from '@/schemas/reservationSchemas';
+import type { ReservationInputData } from '../_schemas/reservationSchemas';
 import { useTranslations } from 'next-intl';
 import { ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import { cn } from '@/lib/utils';

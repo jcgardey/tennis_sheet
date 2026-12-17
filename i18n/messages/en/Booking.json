@@ -37,7 +37,5 @@
   "loadingPlayers": "Loading players...",
   "selectPlayers": "Select players",
   "noPlayers": "No players found.",
-  "chooseDate": "Choose date",
-  "datePlaceholder": "June 01, 2025",
   "noCourtsFound": "No courts found."
 }
