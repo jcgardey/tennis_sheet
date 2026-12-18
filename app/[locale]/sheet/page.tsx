@@ -2,11 +2,22 @@ import { Text } from '@/components/design-system/Text';
 import { TSAlert } from '@/components/design-system/TSAlert';
 import BookingSheet from './_components/BookingSheet';
 import { getAllCourts } from '@/services/server/courts';
+import { requireUser } from '@/services/server/auth';
 import { getTranslations } from 'next-intl/server';
 
 export const dynamic = 'force-dynamic';
 
-export default async function BookingSheetPage() {
+type BookingSheetPageProps = {
+  params: Promise<{ locale: string }>;
+};
+
+export default async function BookingSheetPage({
+  params,
+}: BookingSheetPageProps) {
+  const { locale } = await params;
+  // proxy.ts only checks that the cookie exists; this also catches an expired token.
+  await requireUser(locale);
+
   const [courts, t] = await Promise.all([
     getAllCourts().catch(() => null),
     getTranslations('Booking'),

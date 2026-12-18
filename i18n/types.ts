@@ -8,5 +8,6 @@ export const i18nNamespaces = [
   'Home',
   'Booking',
   'Notifications',
+  'Auth',
 ] as const;
 export type I18nNamespace = (typeof i18nNamespaces)[number];
