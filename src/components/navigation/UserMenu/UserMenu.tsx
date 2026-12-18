@@ -36,7 +36,8 @@ export function UserMenu() {
           </Button>
         }
       />
-      <DropdownMenuContent align="end">
+      {/* Wider than the trigger so long emails fit */}
+      <DropdownMenuContent align="end" className="w-auto min-w-48">
         <DropdownMenuGroup>
           <DropdownMenuLabel>
             <div className="text-sm text-foreground">{user.name}</div>
