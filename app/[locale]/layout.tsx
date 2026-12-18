@@ -5,6 +5,8 @@ import { notFound } from 'next/navigation';
 import '@/styles.css';
 import { NavigationBar } from '@/components/navigation/NavigationBar';
 import AppProviders from '@/components/providers/AppProviders';
+import { AuthProvider } from '@/components/auth/AuthProvider';
+import { getCurrentUser } from '@/services/server/auth';
 import { routing } from '../../i18n/routing';
 
 type LocaleLayoutProps = {
@@ -36,15 +38,20 @@ export default async function LocaleLayout({
     notFound();
   }
 
+  // If the API is down, render as signed out instead of failing every page.
+  const user = await getCurrentUser().catch(() => null);
+
   return (
     <html lang={locale}>
       <body>
         <NextIntlClientProvider locale={locale}>
           <AppProviders>
-            <NavigationBar />
-            <div className="min-h-screen p-4 md:p-8 font-sans text-foreground">
-              {children}
-            </div>
+            <AuthProvider user={user}>
+              <NavigationBar />
+              <div className="min-h-screen p-4 md:p-8 font-sans text-foreground">
+                {children}
+              </div>
+            </AuthProvider>
           </AppProviders>
         </NextIntlClientProvider>
       </body>
