@@ -64,6 +64,33 @@ describe('API proxy', () => {
     expect(response.status).toBe(202);
   });
 
+  it('sends the session cookie to Spring as a bearer token', async () => {
+    fetchMock.mockResolvedValue(new Response(null, { status: 200 }));
+
+    await GET(
+      new NextRequest('http://localhost/api/courts', {
+        headers: { cookie: 'ts_session=jwt-123; other=1' },
+      }),
+    );
+
+    const [, init] = fetchMock.mock.calls[0];
+    expect(init.headers.get('authorization')).toBe('Bearer jwt-123');
+    expect(init.headers.get('cookie')).toBeNull();
+  });
+
+  it('ignores an authorization header sent by the browser', async () => {
+    fetchMock.mockResolvedValue(new Response(null, { status: 200 }));
+
+    await GET(
+      new NextRequest('http://localhost/api/courts', {
+        headers: { authorization: 'Bearer forged' },
+      }),
+    );
+
+    const [, init] = fetchMock.mock.calls[0];
+    expect(init.headers.get('authorization')).toBeNull();
+  });
+
   it('preserves upstream response headers and status', async () => {
     fetchMock.mockResolvedValue(
       new Response('upstream response', {
