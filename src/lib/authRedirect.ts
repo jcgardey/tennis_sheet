@@ -3,12 +3,23 @@ import { DEFAULT_LOCALE, locales } from '../../i18n/types';
 const DEFAULT_PATH = '/sheet';
 const LOCALIZED_PATH = new RegExp(`^/(${locales.join('|')})(/.*)?$`);
 
+const LOCALE_PREFIX = new RegExp(`^/(${locales.join('|')})(?=/|\\?|$)`);
+
 // `next` comes from the URL, so only accept paths inside this app (no `//host` or `/\host`).
-// Paths are locale-less (e.g. '/sheet'): the locale is added when navigating.
-export const getSafeNextPath = (next?: string | null): string =>
-  next && next.startsWith('/') && !next.startsWith('//') && !next.startsWith('/\\')
-    ? next
-    : DEFAULT_PATH;
+// Paths are locale-less (e.g. '/sheet'): the locale is added when navigating, so a
+// leading locale is dropped to avoid '/es/en/sheet'.
+export const getSafeNextPath = (next?: string | null): string => {
+  if (
+    !next ||
+    !next.startsWith('/') ||
+    next.startsWith('//') ||
+    next.startsWith('/\\')
+  ) {
+    return DEFAULT_PATH;
+  }
+  const path = next.replace(LOCALE_PREFIX, '');
+  return path === '' ? '/' : path;
+};
 
 const isPublicPath = (path: string) =>
   path === '/login' || path.startsWith('/login/');

@@ -40,6 +40,12 @@ describe('getSafeNextPath', () => {
     );
   });
 
+  it('drops a leading locale', () => {
+    expect(getSafeNextPath('/en/sheet?date=1')).toBe('/sheet?date=1');
+    expect(getSafeNextPath('/es')).toBe('/');
+    expect(getSafeNextPath('/esx')).toBe('/esx');
+  });
+
   it('falls back to the sheet for missing or external targets', () => {
     expect(getSafeNextPath(undefined)).toBe('/sheet');
     expect(getSafeNextPath('')).toBe('/sheet');
