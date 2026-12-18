@@ -42,7 +42,7 @@ npx tsc --noEmit       # type check (there is no script for it)
 
 ## Data Fetching
 
-- **Client components**: use the axios instance `src/lib/api.ts` (`baseURL: '/api'`). That hits `app/api/[...path]/route.ts`, which forwards method, headers, body and query unchanged to `${API_BASE_URL}/api/...`. The proxy returns upstream statuses as they are, and 502 only when the upstream fetch itself fails. Perform requests inside functions defined in /services including request params and response types.
+- **Client components**: use the axios instance `src/lib/api.ts` (`baseURL: '/api'`). That hits `app/api/[...path]/route.ts`, which forwards method, headers, body and query to `${API_BASE_URL}/api/...`, swapping the session cookie for a bearer token (see *Authentication*). The proxy returns upstream statuses as they are, and 502 only when the upstream fetch itself fails. Perform requests inside functions defined in /services including request params and response types.
 - **Server components**: call `src/services/server/*`, which use `apiFetch` from `src/lib/server/api.ts` (`server-only`) with the full `/api/...` path. Example: `app/[locale]/sheet/page.tsx` loads courts on the server and passes them to the client `BookingSheet`.
 - Services convert `start` to `Date` when reading and send `toISOString()` when writing.
 - `playerIds` and `coachId` are Person ids. Reservation `type` is `'MATCH' | 'LESSON'`.
