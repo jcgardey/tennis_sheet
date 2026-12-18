@@ -4,6 +4,7 @@ import Navigation from './en/Navigation.json';
 import Home from './en/Home.json';
 import Booking from './en/Booking.json';
 import Notifications from './en/Notifications.json';
+import Auth from './en/Auth.json';
 import { type I18nNamespace } from '../types';
 
 export const messages = {
@@ -13,4 +14,5 @@ export const messages = {
   Home,
   Booking,
   Notifications,
+  Auth,
 } satisfies { [ns in I18nNamespace]: any };
