@@ -2,13 +2,25 @@ import { render, screen } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
 import { NextIntlClientProvider } from 'next-intl';
 import { messages } from '../../../i18n/messages';
+import { AuthProvider } from '@/components/auth/AuthProvider';
+import type { CurrentUser } from '@/services/schemas/auth';
 import { NavigationBar } from './NavigationBar';
 import { getLocaleSwitchUrl } from './LocaleSwitcher';
 
-const renderNavigation = () =>
+const admin: CurrentUser = {
+  id: 1,
+  personId: 10,
+  name: 'Admin',
+  email: 'admin@example.com',
+  roles: ['ADMIN'],
+};
+
+const renderNavigation = (user: CurrentUser | null = admin) =>
   render(
     <NextIntlClientProvider locale="en" messages={messages}>
-      <NavigationBar />
+      <AuthProvider user={user}>
+        <NavigationBar />
+      </AuthProvider>
     </NextIntlClientProvider>,
   );
 
@@ -40,6 +52,27 @@ describe('NavigationBar', () => {
       expect(coachesLink).toBeInTheDocument();
       expect(coachesLink.closest('a')).toHaveAttribute('href', '/en/sheet');
 
+      expect(
+        screen.getByRole('button', { name: 'Switch language' }),
+      ).toBeInTheDocument();
+    });
+  });
+
+  describe('Session', () => {
+    it('shows the user menu when signed in', () => {
+      renderNavigation();
+
+      expect(
+        screen.getByRole('button', { name: 'User menu' }),
+      ).toBeInTheDocument();
+    });
+
+    it('hides navigation and the user menu when signed out', () => {
+      renderNavigation(null);
+
+      expect(screen.queryByText('Courts')).toBeNull();
+      expect(screen.queryByRole('button', { name: 'Menu' })).toBeNull();
+      expect(screen.queryByRole('button', { name: 'User menu' })).toBeNull();
       expect(
         screen.getByRole('button', { name: 'Switch language' }),
       ).toBeInTheDocument();

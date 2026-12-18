@@ -5,6 +5,8 @@ import { Menu } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { LocaleSwitcher } from './LocaleSwitcher';
+import { UserMenu } from './UserMenu';
+import { useAuth } from '@/components/auth/AuthProvider';
 import { Button } from '@/components/ui/button';
 import {
   NavigationMenu,
@@ -73,48 +75,55 @@ export const NavigationBar = () => {
   const t = useTranslations('Navigation');
   const [open, setOpen] = React.useState(false);
   const locale = useLocale();
+  // Signed-out visitors (login page) only see the logo and the language switcher.
+  const { user } = useAuth();
 
   return (
     <div className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="flex justify-between h-16 items-center px-4 md:px-8">
         <div className="flex items-center space-x-2">
-          <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger
-              render={
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="md:hidden"
-                  aria-label={t('menu')}
-                />
-              }
-            >
-              <Menu className="size-5" />
-            </SheetTrigger>
-            <SheetContent side="left">
-              <SheetHeader>
-                <SheetTitle>{t('menu')}</SheetTitle>
-              </SheetHeader>
-              <div className="px-4">
-                <NavOptions
-                  orientation="vertical"
-                  className="w-full max-w-none"
-                  onNavigate={() => setOpen(false)}
-                />
-              </div>
-            </SheetContent>
-          </Sheet>
+          {user && (
+            <Sheet open={open} onOpenChange={setOpen}>
+              <SheetTrigger
+                render={
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="md:hidden"
+                    aria-label={t('menu')}
+                  />
+                }
+              >
+                <Menu className="size-5" />
+              </SheetTrigger>
+              <SheetContent side="left">
+                <SheetHeader>
+                  <SheetTitle>{t('menu')}</SheetTitle>
+                </SheetHeader>
+                <div className="px-4">
+                  <NavOptions
+                    orientation="vertical"
+                    className="w-full max-w-none"
+                    onNavigate={() => setOpen(false)}
+                  />
+                </div>
+              </SheetContent>
+            </Sheet>
+          )}
           <Link
             href={`/${locale}/sheet`}
             className="flex items-center space-x-2"
           >
             <img src="/logo.png" alt="Tennis Sheet" className="h-14 w-auto" />
           </Link>
-          <NavOptions orientation="horizontal" className="hidden md:flex" />
+          {user && (
+            <NavOptions orientation="horizontal" className="hidden md:flex" />
+          )}
         </div>
 
         <div className="flex items-center gap-2">
           <LocaleSwitcher />
+          <UserMenu />
         </div>
       </div>
     </div>
